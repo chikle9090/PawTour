@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GAMEFIELD — Pixel Travel Adventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css"/>
+</head>
+<body>
+
+<!-- STARS BACKGROUND CANVAS -->
+<canvas id="stars-canvas"></canvas>
+
+<div id="app">
+
+  <!-- =====================================================
+       SCREEN 1: LANDING PAGE
+  ====================================================== -->
+  <div class="screen active" id="s-landing">
+    <div class="px-ground"></div>
+    <div class="trees-row" id="trees-row"></div>
+    <div class="land-content">
+      <div class="logo-main">GAME<br>FIELD</div>
+      <div class="logo-sub">▶ PIXEL TRAVEL ADVENTURE ◀</div>
+      <div class="logo-badge">WEST BENGAL EDITION v1.0</div>
+      <div class="pet-row">
+        <!-- Pixel Dog SVG -->
+        <div class="pet-bounce">
+          <svg width="56" height="56" viewBox="0 0 16 16">
+            <rect x="4" y="2" width="8" height="6" fill="#90caf9"/>
+            <rect x="3" y="3" width="1" height="4" fill="#90caf9"/>
+            <rect x="12" y="3" width="1" height="3" fill="#90caf9"/>
+            <rect x="5" y="1" width="2" height="2" fill="#90caf9"/>
+            <rect x="9" y="1" width="2" height="2" fill="#90caf9"/>
+            <rect x="5" y="3" width="1" height="1" fill="#0d2040"/>
+            <rect x="10" y="3" width="1" height="1" fill="#0d2040"/>
+            <rect x="7" y="5" width="2" height="1" fill="#f48fb1"/>
+            <rect x="4" y="8" width="8" height="5" fill="#90caf9"/>
+            <rect x="4" y="13" width="2" height="2" fill="#1565c0"/>
+            <rect x="10" y="13" width="2" height="2" fill="#1565c0"/>
+            <rect x="12" y="9" width="2" height="3" fill="#90caf9"/>
+          </svg>
+        </div>
+        <!-- Pixel Cat SVG -->
+        <div class="pet-bounce2">
+          <svg width="56" height="56" viewBox="0 0 16 16">
+            <rect x="4" y="3" width="8" height="6" fill="#42a5f5"/>
+            <rect x="4" y="2" width="2" height="2" fill="#42a5f5"/>
+            <rect x="10" y="2" width="2" height="2" fill="#42a5f5"/>
+            <rect x="5" y="4" width="1" height="1" fill="#fdd835"/>
+            <rect x="10" y="4" width="1" height="1" fill="#fdd835"/>
+            <rect x="7" y="6" width="2" height="1" fill="#f48fb1"/>
+            <rect x="3" y="5" width="2" height="1" fill="#1976d2"/>
+            <rect x="11" y="5" width="2" height="1" fill="#1976d2"/>
+            <rect x="4" y="9" width="8" height="5" fill="#42a5f5"/>
+            <rect x="4" y="14" width="2" height="2" fill="#1565c0"/>
+            <rect x="10" y="14" width="2" height="2" fill="#1565c0"/>
+            <rect x="12" y="9" width="1" height="6" fill="#42a5f5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="blink-txt">▶ PRESS START ◀</div>
+      <div class="land-btns">
+        <button class="btn btn-yellow" onclick="goTo('s-auth','login')">LOGIN</button>
+        <button class="btn btn-blue" onclick="goTo('s-auth','signup')">SIGN UP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       SCREEN 2: AUTH (LOGIN / SIGNUP)
+  ====================================================== -->
+  <div class="screen" id="s-auth">
+    <div class="auth-outer">
+      <div class="auth-header">
+        <h1>GAMEFIELD</h1>
+        <p>PIXEL TRAVEL ADVENTURE</p>
+      </div>
+      <div class="tabs">
+        <div class="tab on" id="tab-login" onclick="switchTab('login')">LOGIN</div>
+        <div class="tab" id="tab-signup" onclick="switchTab('signup')">SIGN UP</div>
+      </div>
+      <div class="panel auth-body">
+        <!-- LOGIN FORM -->
+        <div class="auth-form on" id="af-login">
+          <div class="auth-emoji">🎮</div>
+          <div class="auth-title">WELCOME BACK!</div>
+          <div class="form-group">
+            <label class="form-label">USERNAME</label>
+            <input class="inp" placeholder="trainer_name..."/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">PASSWORD</label>
+            <input class="inp" type="password" placeholder="••••••••"/>
+          </div>
+          <button class="btn btn-blue full-btn" onclick="goTo('s-pet')">▶ START ADVENTURE</button>
+          <div class="forgot-txt">FORGOT PASSWORD? <span class="link-txt">RESET</span></div>
+        </div>
+        <!-- SIGNUP FORM -->
+        <div class="auth-form" id="af-signup">
+          <div class="auth-emoji">✨</div>
+          <div class="auth-title">CREATE TRAINER!</div>
+          <div class="form-group">
+            <label class="form-label">TRAINER NAME</label>
+            <input class="inp" placeholder="your_name..."/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">EMAIL</label>
+            <input class="inp" placeholder="trainer@email.com"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">PASSWORD</label>
+            <input class="inp" type="password" placeholder="••••••••"/>
+          </div>
+          <button class="btn btn-blue full-btn" onclick="goTo('s-pet')">▶ CREATE & PLAY</button>
+        </div>
+      </div>
+      <div class="back-row">
+        <button class="btn btn-gray" onclick="goTo('s-landing')">◀ BACK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       SCREEN 3: PET SELECTION
+  ====================================================== -->
+  <div class="screen" id="s-pet">
+    <div class="pet-select-wrap">
+      <div class="pet-select-header">
+        <div class="screen-title">CHOOSE YOUR COMPANION!</div>
+        <div class="screen-sub">YOUR PET TRAVELS WITH YOU EVERYWHERE IN WEST BENGAL</div>
+      </div>
+      <div class="pet-cards">
+        <!-- DOG CARD -->
+        <div class="pet-card" id="pc-dog" onclick="pickPet('dog')">
+          <svg class="pet-big" width="64" height="64" viewBox="0 0 16 16">
+            <rect x="4" y="2" width="8" height="6" fill="#90caf9"/>
+            <rect x="3" y="3" width="1" height="4" fill="#90caf9"/>
+            <rect x="12" y="3" width="1" height="3" fill="#90caf9"/>
+            <rect x="5" y="1" width="2" height="2" fill="#90caf9"/>
+            <rect x="9" y="1" width="2" height="2" fill="#90caf9"/>
+            <rect x="5" y="3" width="1" height="1" fill="#0d2040"/>
+            <rect x="10" y="3" width="1" height="1" fill="#0d2040"/>
+            <rect x="7" y="5" width="2" height="1" fill="#f48fb1"/>
+            <rect x="4" y="8" width="8" height="5" fill="#90caf9"/>
+            <rect x="4" y="13" width="2" height="2" fill="#1565c0"/>
+            <rect x="10" y="13" width="2" height="2" fill="#1565c0"/>
+            <rect x="12" y="9" width="2" height="3" fill="#90caf9"/>
+          </svg>
+          <div class="pet-nm">BUDDY</div>
+          <div class="pet-info">LOYAL DOG<br>SNIFFS OUT DEALS<br>LOVES MARKETS</div>
+          <div class="pet-stats">
+            <div class="stat-row"><span class="stat-lbl">SPEED</span><div class="stat-track"><div class="stat-fill" style="width:80%"></div></div></div>
+            <div class="stat-row"><span class="stat-lbl">LUCK</span><div class="stat-track"><div class="stat-fill" style="width:60%"></div></div></div>
+            <div class="stat-row"><span class="stat-lbl">CHARM</span><div class="stat-track"><div class="stat-fill" style="width:75%"></div></div></div>
+          </div>
+        </div>
+        <!-- CAT CARD -->
+        <div class="pet-card" id="pc-cat" onclick="pickPet('cat')">
+          <svg class="pet-big" width="64" height="64" viewBox="0 0 16 16">
+            <rect x="4" y="3" width="8" height="6" fill="#42a5f5"/>
+            <rect x="4" y="2" width="2" height="2" fill="#42a5f5"/>
+            <rect x="10" y="2" width="2" height="2" fill="#42a5f5"/>
+            <rect x="5" y="4" width="1" height="1" fill="#fdd835"/>
+            <rect x="10" y="4" width="1" height="1" fill="#fdd835"/>
+            <rect x="7" y="6" width="2" height="1" fill="#f48fb1"/>
+            <rect x="3" y="5" width="2" height="1" fill="#1976d2"/>
+            <rect x="11" y="5" width="2" height="1" fill="#1976d2"/>
+            <rect x="4" y="9" width="8" height="5" fill="#42a5f5"/>
+            <rect x="4" y="14" width="2" height="2" fill="#1565c0"/>
+            <rect x="10" y="14" width="2" height="2" fill="#1565c0"/>
+            <rect x="12" y="9" width="1" height="6" fill="#42a5f5"/>
+          </svg>
+          <div class="pet-nm">WHISKERS</div>
+          <div class="pet-info">CLEVER CAT<br>SCAM DETECTOR<br>LOVES CAFES</div>
+          <div class="pet-stats">
+            <div class="stat-row"><span class="stat-lbl">SPEED</span><div class="stat-track"><div class="stat-fill" style="width:60%"></div></div></div>
+            <div class="stat-row"><span class="stat-lbl">LUCK</span><div class="stat-track"><div class="stat-fill" style="width:90%"></div></div></div>
+            <div class="stat-row"><span class="stat-lbl">CHARM</span><div class="stat-track"><div class="stat-fill" style="width:88%"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="pet-confirm-row">
+        <button class="btn btn-gray" onclick="goTo('s-auth','login')">◀ BACK</button>
+        <button class="btn btn-yellow" id="btn-confirm-pet" onclick="goTo('s-map')" disabled>CONFIRM ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       SCREEN 4: MAP (MAIN GAME SCREEN)
+  ====================================================== -->
+  <div class="screen" id="s-map">
+    <!-- TOP BAR -->
+    <div class="map-topbar">
+      <div class="map-title">GAMEFIELD</div>
+      <div class="map-xp-bar">
+        <div class="xp-track"><div class="xp-fill" id="xp-fill-bar" style="width:60%"></div></div>
+        <div class="xp-txt" id="xp-txt">XP 120 / 200 &nbsp;|&nbsp; LVL 3 &nbsp;|&nbsp; KOLKATA ZONE</div>
+      </div>
+      <span class="pet-icon-top" id="top-pet">🐕</span>
+      <button class="btn btn-gray btn-sm" onclick="goTo('s-pet')">◀ PET</button>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar">
+      <input class="search-inp" id="srch-inp"
+        placeholder="🔍 search: Victoria, Darjeeling, New Market..."
+        oninput="onSrch()"
+        onkeydown="if(event.key==='Enter')doSrch()"/>
+      <button class="search-btn-el" onclick="doSrch()">GO</button>
+      <button class="loc-btn" onclick="locMe()" title="My Location">📍 ME</button>
+      <div class="search-drop" id="srch-drop"></div>
+    </div>
+
+    <!-- MAP + SIDEBAR -->
+    <div class="map-body">
+      <!-- PIXEL ART MAP -->
+      <div id="pxmap">
+        <canvas id="map-canvas"></canvas>
+        <svg id="dir-layer"></svg>
+        <!-- Pins and player sprite injected by map.js -->
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <div class="map-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">📍 QUICK SPOTS</div>
+          <button class="place-btn" onclick="visitPlace('cafe')">
+            <span class="place-btn-icon">☕</span>
+            <div class="place-btn-name">MISHTI CAFE</div>
+            <div class="place-btn-info">₹50–₹150</div>
+            <div class="place-btn-transport">🚶 Park St</div>
+          </button>
+          <button class="place-btn" onclick="visitPlace('heritage')">
+            <span class="place-btn-icon">🏛️</span>
+            <div class="place-btn-name">VICTORIA MEM.</div>
+            <div class="place-btn-info">Entry ₹20</div>
+            <div class="place-btn-transport">🚌 Bus ₹5</div>
+          </button>
+          <button class="place-btn" onclick="visitPlace('market')">
+            <span class="place-btn-icon">🛍️</span>
+            <div class="place-btn-name">NEW MARKET</div>
+            <div class="place-btn-info">₹30–₹500</div>
+            <div class="place-btn-transport">🚇 Metro ₹10</div>
+          </button>
+          <button class="place-btn" onclick="visitPlace('howrah')">
+            <span class="place-btn-icon">🚉</span>
+            <div class="place-btn-name">HOWRAH STN.</div>
+            <div class="place-btn-info">All routes</div>
+            <div class="place-btn-transport">🚌 Bus/Train</div>
+          </button>
+          <button class="place-btn" onclick="visitPlace('kalighat')">
+            <span class="place-btn-icon">🛕</span>
+            <div class="place-btn-name">KALIGHAT</div>
+            <div class="place-btn-info">Free entry</div>
+            <div class="place-btn-transport">🚇 Metro ₹10</div>
+          </button>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">🚨 EMERGENCY</div>
+          <button class="place-btn" onclick="openModal('emergency')">
+            <span class="place-btn-icon">🚔</span>
+            <div class="place-btn-name">POLICE: 100</div>
+          </button>
+          <button class="place-btn" onclick="openModal('emergency')">
+            <span class="place-btn-icon">🏥</span>
+            <div class="place-btn-name">AMBULANCE: 108</div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM ACTION BAR -->
+    <div class="map-btmbar">
+      <button class="action-btn emer" onclick="openModal('emergency')">🚨 SOS</button>
+      <button class="action-btn ai"   onclick="openModal('ai')">🤖 AI GUIDE</button>
+      <button class="action-btn scam" onclick="openModal('scam')">🛡️ SCAM</button>
+      <button class="action-btn rwd"  onclick="openModal('reward')">🏆 REWARDS</button>
+      <button class="action-btn dir"  onclick="openModal('directions')">🗺️ DIRECTIONS</button>
+      <div class="coord-lbl" id="coord-lbl">📍 KOLKATA, WB</div>
+    </div>
+  </div>
+
+</div><!-- end #app -->
+
+<!-- =====================================================
+     MODAL OVERLAY (shared across all screens)
+====================================================== -->
+<div class="modal-bg" id="modal-bg" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <button class="modal-close-btn" onclick="closeModal()">X</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- =====================================================
+     SCRIPTS (order matters!)
+====================================================== -->
+<script src="js/data.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/map.js"></script>
+<script src="js/search.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/ai.js"></script>
+
+</body>
+</html>
